@@ -27,16 +27,6 @@ source("run_all.R")
 | `scripts/03_analysis.R` | `data/clean/` | `output/` |
 | `scripts/04_figures_tables.R` | `data/clean/`, `output/` | `figures/` |
 
-## 02_clean_data
-
-02_clean_data_pipedwater.R
-
-2010 IBGE piped water data from the Harmonized geospatial dataset from the 2010 Brazilian Demographic Census by IBGE.
-
-Restricted to setor_code, V002 (permanent private dwellings), and V012 (permanent private dwellings supplied by general water network). An additional piped water percentage column is calculated as (V012/V002)*100.
-
-6200 suppressed V012 observations, initially coded as -1, were changed to NA. 754 tracts had 0 permanent private dwellings.
-
 ## Folder structure
 
 ```
@@ -52,3 +42,24 @@ scratch/      things you're testing that might not be used
 ## Software
 
 _e.g., R 4.4; packages: tidyverse, sf, ..._
+
+## 02_clean_data
+
+02_clean_data_pipedwater.R
+
+2010 IBGE piped water data from the Harmonized geospatial dataset from the 2010 Brazilian Demographic Census by IBGE.
+
+Restricted to setor_code, V002 (permanent private dwellings), and V012 (permanent private dwellings supplied by general water network). An additional piped water percentage column is calculated as (V012/V002)*100.
+
+6200 suppressed V012 observations, initially coded as -1, were changed to NA. 754 tracts had 0 permanent private dwellings.
+
+Variable overview 
+```
+n_census_tracts            total census tracts in the municipality
+n_valid_tracts             census tracts with valid piped-water data
+total_dwellings            total permanent private dwellings across all tracts
+valid_dwellings            dwellings in tracts with valid piped-water data
+piped_water_dwellings      dwellings connected to the general water network in valid tracts
+piped_water_pct            percentage of dwellings connected to the general water network
+data_completeness_pct      percentage of dwellings represented by valid piped-water data
+```
