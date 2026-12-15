@@ -2,6 +2,7 @@
 library(data.table)
 
 # reads: 2010 IBGE dataset
+# writes: 2010 IBGE piped water data with updated identifier
 water <- fread(
   "/Users/rahmaiqbal/Downloads/IBGE_CENSO-2010_DOMICILIO01_BRASIL_2010.csv",
   sep = ";"

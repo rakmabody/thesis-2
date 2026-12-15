@@ -3,6 +3,7 @@ library(tidyverse)
 library(sf)
 
 # reads: dengue case data (2000-2019)
+# writes: bra_dengue_clean; brazil dengue case data (2000-2019)
 dengue <- readRDS("/Users/rahmaiqbal/downloads/dengue-data/dengue_temp_limited.rds")
 
 # keep only data related to brazil
