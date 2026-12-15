@@ -55,6 +55,8 @@ Restricted to setor_code, V002 (permanent private dwellings), and V012 (permanen
 
 Variable overview 
 ```
+municipio_code             original 7-digit IBGE municipality code
+CD_GEOCMU                  6-digit municipality code; join key to match w/ admin-2 shapefile
 n_census_tracts            total census tracts in the municipality
 n_valid_tracts             census tracts with valid piped-water data
 total_dwellings            total permanent private dwellings across all tracts
@@ -62,4 +64,5 @@ valid_dwellings            dwellings in tracts with valid piped-water data
 piped_water_dwellings      dwellings connected to the general water network in valid tracts
 piped_water_pct            percentage of dwellings connected to the general water network
 data_completeness_pct      percentage of dwellings represented by valid piped-water data
+n_missing_V002             number of census tracts with missing total-dwelling counts
 ```
