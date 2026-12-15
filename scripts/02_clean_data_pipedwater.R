@@ -64,7 +64,7 @@ water_admin2 <- water_subset[, {
 # create six-digit ID to match shapefile
 water_admin2[, CD_GEOCMU := substr(municipio_code, 1, 6)]
 
-# 7. Export final dataset
+# export final dataset
 fwrite(
   water_admin2,
   "/Users/rahmaiqbal/Downloads/IBGE_CENSO_2010_piped_water_ADMIN2.csv"
