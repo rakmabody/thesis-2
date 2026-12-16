@@ -9,55 +9,88 @@ water <- fread(
 )
 
 # keep only piped-water related columns
-water_subset <- water[, .(setor_code, V002, V012)]
+water_subset <- water[, .(setor_code, V001, V002, V012)]
 
-# clean suppressed data and extract municipality IDs 
+# clean suppressed piped water data 
 water_subset[V012 == -1, V012 := NA_integer_]
 
+# extract municipality IDs
 water_subset[, setor_code := as.character(setor_code)]
 
 water_subset[, municipio_code := substr(setor_code, 1, 7)]
 
-# aggregate census tracts to municipalities 
+
+# aggregate census tracts to municipalities
 water_admin2 <- water_subset[, {
   
-  # identify census tracts with valid piped water data
-  valid <- !is.na(V002) &
+  # V002 counts, independent of V001
+  valid_V002 <- !is.na(V002) &
+    V002 >= 0
+  
+  # housing counts in V001 and V002
+  valid_housing <- !is.na(V001) &
+    V001 > 0 &
+    valid_V002 &
+    V002 <= V001
+  
+  # piped-water data for census tracts
+  # independent of V001
+  valid_water <- valid_V002 &
     V002 > 0 &
     !is.na(V012) &
     V012 >= 0 &
     V012 <= V002
   
-  # total dwellings across all census tracts
-  total_dwellings <- sum(V002, na.rm = TRUE)
+  # V002, total permanent private dwellings
+  perm_pr_hs <- sum(V002[valid_V002])
   
-  # dwellings in census tracts with valid water data
-  valid_dwellings <- sum(V002[valid])
+  # housing counts for housing percentage
+  all_housing <- sum(V001[valid_housing])
+  perm_pr_hs_valid <- sum(V002[valid_housing])
   
-  # dwellings connected to the general water network
-  piped_water_dwellings <- sum(V012[valid])
+  # permanent private dwellings in census tracts
+  # with valid piped-water data
+  perm_pr_piped <- sum(V002[valid_water])
+  
+  # permanent private dwellings connected to
+  # the general water network
+  piped_water_hs <- sum(V012[valid_water])
   
   .(
     n_census_tracts = .N,
-    n_valid_tracts = sum(valid),
+    n_tracts_housing = sum(valid_housing),
+    n_tracts_water = sum(valid_water),
     
-    total_dwellings = total_dwellings,
-    valid_dwellings = valid_dwellings,
-    piped_water_dwellings = piped_water_dwellings,
+    all_housing = all_housing,
+    perm_pr_hs = perm_pr_hs,
+    perm_pr_piped = perm_pr_piped,
+    piped_water_hs = piped_water_hs,
     
-    piped_water_pct = if (valid_dwellings > 0) {
-      (piped_water_dwellings / valid_dwellings) * 100
+    # V012/V002 x 100
+    piped_water_pct = if (perm_pr_piped > 0) {
+      (piped_water_hs / perm_pr_piped) * 100
     } else {
       NA_real_
     },
     
-    data_completeness_pct = if (total_dwellings > 0) {
-      (valid_dwellings / total_dwellings) * 100
+    # V002 with valid water data / total valid V002 x 100
+    data_completeness_pct = if (perm_pr_hs > 0) {
+      (perm_pr_piped / perm_pr_hs) * 100
     } else {
       NA_real_
     },
     
-    n_missing_V002 = sum(is.na(V002))
+    # V002/V001 x 100, using matched valid housing counts
+    housing_pct = if (all_housing > 0) {
+      (perm_pr_hs_valid / all_housing) * 100
+    } else {
+      NA_real_
+    },
+    
+    n_missing_V001 = sum(is.na(V001)),
+    n_missing_V002 = sum(is.na(V002)),
+    n_valid_V002 = sum(valid_V002),
+    n_missing_V012 = sum(is.na(V012))
   )
   
 }, by = municipio_code]
