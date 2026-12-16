@@ -49,7 +49,7 @@ _e.g., R 4.4; packages: tidyverse, sf, ..._
 
 2010 IBGE piped water data from the Harmonized geospatial dataset from the 2010 Brazilian Demographic Census by IBGE.
 
-Restricted to setor_code, V002 (permanent private dwellings), and V012 (permanent private dwellings supplied by general water network). An additional piped water percentage column is calculated as (V012/V002)*100.
+Restricted to setor_code, V001 (private and collective dwellings), V002 (permanent private dwellings), and V012 (permanent private dwellings supplied by general water network). An additional piped water percentage column is calculated as (V012/V002)*100.
 
 6200 suppressed V012 observations, initially coded as -1, were changed to NA. 754 tracts had 0 permanent private dwellings.
 
@@ -57,12 +57,21 @@ Variable overview
 ```
 municipio_code             original 7-digit IBGE municipality code
 CD_GEOCMU                  6-digit municipality code; join key to match w/ admin-2 shapefile
-n_census_tracts            total census tracts in the municipality
-n_valid_tracts             census tracts with valid piped-water data
-total_dwellings            total permanent private dwellings across all tracts
-valid_dwellings            dwellings in tracts with valid piped-water data
-piped_water_dwellings      dwellings connected to the general water network in valid tracts
-piped_water_pct            percentage of dwellings connected to the general water network
-data_completeness_pct      percentage of dwellings represented by valid piped-water data
-n_missing_V002             number of census tracts with missing total-dwelling counts
+n_census_tracts            total census tracts in municipality
+n_tracts_housing           census tracts with housing data (V001 and V002)
+n_tracts_water             census tracts with piped-water data (V002 and V012)
+all_housing                V001
+perm_pr_hs                 V002
+perm_pr_piped              permanent private dwellings in census tracts w/ piped water data
+piped_water_hs             permanent private dwellings connected to the general water network in tracts                                with piped-water data
+piped_water_pct            (piped_water_hs/perm_pr_hs) * 100
+                           percentage of permanent private dwellings with access to the general water                                  network in census tracts with piped-water data
+data_completeness_pct      (perm_pr_piped/perm_pr_hs) * 100
+                           percentage of permanent private dwellings represented by connection to the                                  general water network/completeness of piped water data
+housing_pct                (perm_pr_hs/all_housing) * 100
+                           percentage of private and collective dwellings that are permanent private                                   dwellings
+n_missing_V001             number of census tracts with missing private and collective dwelling counts
+n_missing_V002             number of census tracts with missing permanent private dwelling counts
+n_valid_V002               number of census tracts with permanent private dwelling counts
+n_missing_V012             number of census tracts missing permanent private dwelling supplied by the                                  general water network counts
 ```
