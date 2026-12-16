@@ -28,9 +28,5 @@ bra_dengue <- bra_dengue %>%
     -mid_year
   )
 
-# export final dataset
-write_csv(
-  bra_dengue,
-  "/Users/rahmaiqbal/Downloads/bra_dengue_clean.csv"
-)
+
 
