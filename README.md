@@ -45,7 +45,7 @@ _e.g., R 4.4; packages: tidyverse, sf, ..._
 
 ## 02_clean_data
 
-02_clean_data_pipedwater.R
+02b_clean_data_pipedwater.R
 
 2010 IBGE piped water data from the Harmonized geospatial dataset from the 2010 Brazilian Demographic Census by IBGE.
 
@@ -75,3 +75,6 @@ n_missing_V002             number of census tracts with missing permanent privat
 n_valid_V002               number of census tracts with permanent private dwelling counts
 n_missing_V012             number of census tracts missing permanent private dwelling supplied by the                                  general water network counts
 ```
+02c_clean_data_join.R
+
+Filtering 7-digit municipality IDs 4300001 and 4300002 from the 2017 IBGE shapefile to simplify joining. These IDs represent Lagoa Mirim and Lagoa dos Patos, respectively; these are coastal lagoons with no inhabitants. 
